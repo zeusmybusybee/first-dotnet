@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useForm } from '@mantine/form';
-import { TextInput, Select, Button, Stack, Alert } from '@mantine/core';
+import { TextInput, Select, Button, Stack } from '@mantine/core';
 import { DateInput } from '@mantine/dates';
 import { notifications } from '@mantine/notifications';
 import dayjs from 'dayjs';
@@ -14,7 +14,6 @@ type Props = { onSuccess: () => void };
 
 export function BookingForm({ onSuccess }: Props) {
     const [loading, setLoading] = useState(false);
-    const [serverError, setServerError] = useState<string | null>(null);
 
     const form = useForm({
         initialValues: {
@@ -89,7 +88,6 @@ export function BookingForm({ onSuccess }: Props) {
     return (
         <form onSubmit={form.onSubmit(handleSubmit)}>
             <Stack>
-                {serverError && <Alert color="red">{serverError}</Alert>}
 
                 <TextInput label="Name" placeholder="Juan Dela Cruz" {...form.getInputProps('name')} />
                 <TextInput label="Email" placeholder="juan@example.com" {...form.getInputProps('email')} />
