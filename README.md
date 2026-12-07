@@ -24,13 +24,31 @@ A fullstack starter template: **.NET 10 (Minimal API)** backend + **React + Vite
 # 1. Copy the example env file to .env
 cp .env.example .env
 
-# 2. Build & start everything (PostgreSQL + .NET API + React frontend)
+# 2. Set JWT_KEY in .env to a unique random value of at least 32 bytes
+# 3. Build & start everything (PostgreSQL + .NET API + React frontend)
 make dev-up
 
-# 3. Open your browser
+# 4. Open your browser
 #    Frontend: http://localhost:5173
 #    Backend API: http://localhost:5080/api/products
 ```
+
+For local API development outside Docker, configure the signing key with .NET
+User Secrets instead of putting it in checked-in settings:
+
+```powershell
+cd server/api
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$bytes = New-Object byte[] 32
+$rng.GetBytes($bytes)
+$key = [Convert]::ToBase64String($bytes)
+dotnet user-secrets set "Jwt:Key" $key
+$rng.Dispose()
+```
+
+In Docker, set `JWT_KEY` in `.env` to a unique random value of at least 32
+bytes. The API stops at startup with a clear error if the key is missing or
+too short.
 
 ## Common commands
 
@@ -74,6 +92,7 @@ make dev-smoke             # curl the API to verify it is up
 | `DB_NAME` | `firsatdotnet_db` | Database name |
 | `DB_USER` / `DB_PASSWORD` | `firstdotnet` / `myapp_pw` | DB credentials |
 | `VITE_API_URL` | `/api` | Frontend base URL for API calls |
+| `JWT_KEY` | *(required)* | Secret used to sign API authentication tokens; use a unique random value of at least 32 bytes |
 
 ## Useful notes
 

@@ -1,22 +1,29 @@
-import { Header } from '@/components/layout/Header'
-import { Footer } from '@/components/layout/Footer'
-import { Hero } from '@/features/products/components/Hero'
-import { CoverFlowSection } from '@/features/products/components/CoverflowSection'
-import { ProductSection } from '@/features/products/components/ProductSection'
-import { useProducts } from '@/features/products/useProducts'
+import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom'
+import PublicPage from '@/app/PublicPage'
+import { AuthProvider } from '@/features/admin/AuthContext'
+import { RequireAdmin } from '@/features/admin/RequireAdmin'
+import { AdminLayout } from '@/features/admin/components/AdminLayout'
+import { LoginPage } from '@/features/admin/pages/LoginPage'
+import { DashboardPage } from '@/features/admin/pages/DashboardPage'
+import { BookingsPage } from '@/features/admin/pages/BookingsPage'
 
 export default function App() {
-  const { products, loading, error, add, remove } = useProducts()
-
   return (
-    <>
-      <Header />
-      <main>
-        <Hero onAdd={add} />
-        <CoverFlowSection/>
-        <ProductSection products={products} loading={loading} error={error} onDelete={remove} />
-      </main>
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<PublicPage />} />
+
+        {/* AuthProvider only wraps /admin, so public visitors never call /api/auth/me */}
+        <Route path="/admin" element={<AuthProvider><Outlet /></AuthProvider>}>
+          <Route path="login" element={<LoginPage />} />
+          <Route element={<RequireAdmin />}>
+            <Route element={<AdminLayout />}>
+              <Route index element={<DashboardPage />} />
+              <Route path="bookings" element={<BookingsPage />} />
+            </Route>
+          </Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
