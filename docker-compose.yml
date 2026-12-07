@@ -26,6 +26,7 @@ services:
         environment:
             - ASPNETCORE_URLS=http://0.0.0.0:${BACKEND_PORT}
             - ConnectionStrings__Default=Host=${DB_HOST};Port=${DB_PORT};Database=${DB_NAME};User Id=${DB_USER};Password=${DB_PASSWORD};Include Error Detail=true
+            - Jwt__Key=${JWT_KEY:?Set JWT_KEY in .env}
             - ASPNETCORE_ENVIRONMENT=${ASPENVIRONMENT:-Development}
         ports:
             - ${HOST_BACKEND_PORT:-5080}:${BACKEND_PORT}

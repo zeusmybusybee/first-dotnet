@@ -1,0 +1,8 @@
+/* Put at the VERY TOP of client/src/styles/index.css (before any other rule) */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600&display=swap");
+
+/* Then anywhere below: */
+.font-display {
+  font-family: "Fraunces", Georgia, serif;
+  font-variant-numeric: lining-nums;
+}
