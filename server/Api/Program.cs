@@ -109,6 +109,16 @@ if (app.Environment.IsDevelopment())
         o.SwaggerEndpoint("/openapi/v1.json", "Api v1"));
 }
 
+// serve uploaded product images at /uploads/...
+var uploadsPath = Path.Combine(builder.Environment.ContentRootPath, "wwwroot", "uploads");
+Directory.CreateDirectory(uploadsPath);
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(uploadsPath),
+    RequestPath = "/uploads"
+});
+
 app.UseCors("client");
 app.UseRateLimiter();
 app.UseAuthentication();

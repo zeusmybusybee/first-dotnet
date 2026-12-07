@@ -6,7 +6,7 @@ import { useAuth } from '@/features/admin/AuthContext'
 const links = [
   { to: '/admin', label: 'Dashboard', end: true },
   { to: '/admin/bookings', label: 'Bookings' },
-  // { to: '/admin/products', label: 'Products' },
+  { to: '/admin/products', label: 'Products' },
 ]
 
 export function AdminLayout() {

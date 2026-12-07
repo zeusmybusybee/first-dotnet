@@ -6,6 +6,7 @@ import { AdminLayout } from '@/features/admin/components/AdminLayout'
 import { LoginPage } from '@/features/admin/pages/LoginPage'
 import { DashboardPage } from '@/features/admin/pages/DashboardPage'
 import { BookingsPage } from '@/features/admin/pages/BookingsPage'
+import { ProductsPage } from '@/features/admin/pages/ProductsPage'
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
             <Route element={<AdminLayout />}>
               <Route index element={<DashboardPage />} />
               <Route path="bookings" element={<BookingsPage />} />
+              <Route path="products" element={<ProductsPage />}/>
             </Route>
           </Route>
         </Route>

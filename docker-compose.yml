@@ -28,6 +28,12 @@ services:
             - ConnectionStrings__Default=Host=${DB_HOST};Port=${DB_PORT};Database=${DB_NAME};User Id=${DB_USER};Password=${DB_PASSWORD};Include Error Detail=true
             - Jwt__Key=${JWT_KEY:?Set JWT_KEY in .env}
             - ASPNETCORE_ENVIRONMENT=${ASPENVIRONMENT:-Development}
+            - Jwt__Key=${JWT_KEY}
+            - Jwt__Issuer=FirstDotnetApi
+            - Jwt__Audience=FirstDotnetClient
+            - Jwt__ExpiryMinutes=60
+            - Admin__Email=${ADMIN_EMAIL}
+            - Admin__Password=${ADMIN_PASSWORD}
         ports:
             - ${HOST_BACKEND_PORT:-5080}:${BACKEND_PORT}
         depends_on:
@@ -36,14 +42,14 @@ services:
         working_dir: /app
         volumes:
             - ${APP_DIR:-.}/server:/src:ro
+            - uploads:/app/wwwroot/uploads
         healthcheck:
-            test: ["CMD", "curl", "-f", "http://localhost:8080/api/products"]
+            test: ["CMD", "curl", "-f", "http://localhost:${BACKEND_PORT}/api/products"]
             interval: 10s
             timeout: 5s
             retries: 5
             start_period: 10s
  
-
     frontend:
         build:
             context: .
@@ -59,4 +65,5 @@ services:
 
 volumes:
     pgdata:
+    uploads:
 
